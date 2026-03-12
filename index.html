@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 5</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        label, select, input, button {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            padding: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #0078d7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #005fa3;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef5ff;
+            border-left: 5px solid #0078d7;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>LAB №5 </h1>
+
+    <label for="choice">Даалгавар сонго:</label>
+    <select id="choice" onchange="showSection()">
+        <option value="">-- Сонгоно уу --</option>
+        <option value="1">1. Оюутны кодоор нэр хэвлэх</option>
+        <option value="2">2. Сарын дугаараар нэр гаргах</option>
+        <option value="3">3. 3 тооны + - * / үйлдэл</option>
+        <option value="4">4. Тэмдэгт шалгах</option>
+        <option value="5">5. Сар хэдэн хоногтой</option>
+    </select>
+
+    <div id="section1" class="hidden">
+        <label>Код оруул (1-4):</label>
+        <input type="number" id="studentCode">
+        <button onclick="studentName()">Шалгах</button>
+    </div>
+
+    <div id="section2" class="hidden">
+        <label>Сар оруул (1-12):</label>
+        <input type="number" id="monthNameInput">
+        <button onclick="monthName()">Харах</button>
+    </div>
+
+    <div id="section3" class="hidden">
+        <label>1-р тоо:</label>
+        <input type="number" id="num1">
+        <label>2-р тоо:</label>
+        <input type="number" id="num2">
+        <label>3-р тоо:</label>
+        <input type="number" id="num3">
+        <label>Үйлдэл сонго:</label>
+        <select id="operator">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+        <button onclick="calculate()">Бодох</button>
+    </div>
+
+    <div id="section4" class="hidden">
+        <label>Нэг тэмдэгт оруул:</label>
+        <input type="text" id="charInput" maxlength="1">
+        <button onclick="checkCharacter()">Шалгах</button>
+    </div>
+
+    <div id="section5" class="hidden">
+        <label>Сар оруул (1-12):</label>
+        <input type="number" id="monthDaysInput">
+        <button onclick="monthDays()">Тооцох</button>
+    </div>
+
+    <div id="result" class="result hidden"></div>
+</div>
+
+<script>
+    function showSection() {
+        let choice = document.getElementById("choice").value;
+
+        for (let i = 1; i <= 5; i++) {
+            document.getElementById("section" + i).classList.add("hidden");
+        }
+
+        document.getElementById("result").classList.add("hidden");
+
+        if (choice) {
+            document.getElementById("section" + choice).classList.remove("hidden");
+        }
+    }
+
+    function showResult(text) {
+        let result = document.getElementById("result");
+        result.innerHTML = text;
+        result.classList.remove("hidden");
+    }
+
+    function studentName() {
+        let code = parseInt(document.getElementById("studentCode").value);
+        let result;
+
+        switch(code) {
+            case 1: result = "1 - ЦЭЦЭГСАЙХАН"; break;
+            case 2: result = "2 - МӨНГӨНБАГАНА"; break;
+            case 3: result = "3 - БААСАНСҮРЭН"; break;
+            case 4: result = "4 - НЯМ-ЭРДЭНЭ"; break;
+            case 5: result = "5 - Тэмүүлэн"; break;
+            default: result = "Оюутны код буруу!";
+        }
+
+        showResult(result);
+    }
+
+    function monthName() {
+        let month = parseInt(document.getElementById("monthNameInput").value);
+        let result;
+
+        switch(month) {
+            case 1: result = "January"; break;
+            case 2: result = "February"; break;
+            case 3: result = "March"; break;
+            case 4: result = "April"; break;
+            case 5: result = "May"; break;
+            case 6: result = "June"; break;
+            case 7: result = "July"; break;
+            case 8: result = "August"; break;
+            case 9: result = "September"; break;
+            case 10: result = "October"; break;
+            case 11: result = "November"; break;
+            case 12: result = "December"; break;
+            default: result = "Invalid month";
+        }
+
+        showResult(result);
+    }
+
+    function calculate() {
+        let a = parseFloat(document.getElementById("num1").value);
+        let b = parseFloat(document.getElementById("num2").value);
+        let c = parseFloat(document.getElementById("num3").value);
+        let op = document.getElementById("operator").value;
+        let result;
+
+        switch(op) {
+            case '+': result = a + b + c; break;
+            case '-': result = a - b - c; break;
+            case '*': result = a * b * c; break;
+            case '/': result = a / b / c; break;
+            default: result = "Буруу үйлдэл!";
+        }
+
+        showResult("Хариу = " + result);
+    }
+
+    function checkCharacter() {
+        let ch = document.getElementById("charInput").value;
+        let result;
+
+        if (ch >= '0' && ch <= '9') {
+            result = "Тоо";
+        } else if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || (ch >= 'А' && ch <= 'Я') || (ch >= 'а' && ch <= 'я')) {
+            result = "Үсэг";
+        } else {
+            result = "Тэмдэгт";
+        }
+
+        showResult(result);
+    }
+
+    function monthDays() {
+        let month = parseInt(document.getElementById("monthDaysInput").value);
+        let result;
+
+        switch(month) {
+            case 1: case 3: case 5: case 7: case 8: case 10: case 12:
+                result = "31 хоногтой";
+                break;
+            case 4: case 6: case 9: case 11:
+                result = "30 хоногтой";
+                break;
+            case 2:
+                result = "28 эсвэл 29 хоногтой";
+                break;
+            default:
+                result = "Буруу сар!";
+        }
+
+        showResult(result);
+    }
+</script>
+
+</body>
+</html>
